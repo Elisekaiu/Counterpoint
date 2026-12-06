@@ -1,14 +1,14 @@
-# 从一张空工作桌开始
+# Set up your workspace
 
-先跑 `npm run demo` 看一次交办、停止和续做。准备接自己的工具时，把 `.env.example` 复制成 `.env`，填你会用到的几项。
+Start with `npm run demo`. When you're ready to connect your own tools, copy `.env.example` to `.env` and fill in what you need.
 
-- **本机入口：** `TERMINAL_PORT` 改端口。想加访问口令，给 `FUDIAO_ACCESS_TOKEN` 填自己生成的至少 24 字符随机值；HTTP Basic Auth 的用户名是 `fudiao`。
-- **登录与工程指令：** 按 [Codex](codex.md) 和 [Antigravity](antigravity.md) 手册在各自的工作环境登录。另写自己的工程 profile，只放工程指令和需要的工具。
-- **主 Agent：** 给 `FUDIAO_COORDINATOR_TOKEN` 生成一枚单独的令牌，接 [交办和回报](coordinator.md)。
-- **渲染和通知：** 配置 [截图与录屏](media.md) 的本机渲染器和 [回报事件](notifications.md) 的本机接收器。
+- **Local API:** `TERMINAL_PORT` controls the port. Optionally set a random `FUDIAO_ACCESS_TOKEN` of at least 24 characters for HTTP Basic Auth with username `fudiao`.
+- **Agents and work instructions:** follow the [Codex](codex.md) and [Antigravity](antigravity.md) guides. Keep the login homes and work profiles in your own environment.
+- **Coordinator:** create a separate `FUDIAO_COORDINATOR_TOKEN` for the [handoff interface](coordinator.md).
+- **Media and notifications:** configure the [renderer](media.md) and [report event receiver](notifications.md).
 
-## 额度快见底时
+## Quota guard
 
-设置 `FUDIAO_QUOTA_FILE` 指向你自己的用量读取器输出。参考 [JSON 样例](../examples/quota.example.json)：`remaining` 填剩余百分比，`at` 填真实采样时间，已知重置时间时填 `resetAt`。用临时文件写完再原子替换。留空时可看演示读数。
+Point `FUDIAO_QUOTA_FILE` at a local JSON file maintained by your own usage reader. Follow the [example](../examples/quota.example.json): `remaining` is a percentage, `at` is the measurement time, and `resetAt` is optional. Write to a temporary file and replace the existing file atomically.
 
-选择只提醒，或暂缓新任务。正在做的继续；排队的工作会等新的有效读数回升再放行。实际配置与工作资料保存在你自己机器上。
+Choose whether to warn or hold new jobs when quota is low. Running jobs finish; held jobs wait for fresh readings above the configured threshold. With no usage file configured, the API returns example readings.

@@ -1,34 +1,32 @@
-# 让熟悉的 Agent 替你交办
+# Let your familiar agent hand off the work
 
-你熟悉的 Agent 负责听懂人话、提炼目标、挑合适的成员。复调负责记工单和接回报。微信运行时只是一个例子，不需要把这套微信代码、历史或账号交给复调。
+The coordinator turns what you said into a small brief, picks the worker, and explains the result when it comes back. Any same-host chat runtime or script can play this role.
 
-## 主 Agent 的两个动作
+## Dispatch and read back
 
-在服务端的私有 `.env` 里设置一个独立随机的 `FUDIAO_COORDINATOR_TOKEN`（至少 24 字符），再把同一令牌交给可信的同机运行时。请单独生成这枚交办令牌。填写后启用交办接口。
+Set a separate random `FUDIAO_COORDINATOR_TOKEN` of at least 24 characters in your local `.env`. Give it to the trusted runtime on the same machine.
 
-- **交办：** `POST /api/coordinator/tasks`，用 Bearer 令牌。传自己的请求编号 `id`、明确的 `lanes` 和一段 `text`。成员键是 `work`（Codex）和 `agy`（Antigravity；这是内部键）。请求编号相同、内容也相同时只投一次；想改任务，另用一个编号。
-- **回读：** `GET /api/coordinator/tasks/<taskId>`。状态和交付按成员返回。这个令牌不能浏览整个工作群，也不能读普通用户发的任务。客户端接回报后，可以先用熟悉的语气讲重点，再在需要时展开技术交接。
-
-同机运行的可执行演示：
+- **Dispatch:** `POST /api/coordinator/tasks` with the Bearer token and three fields: `id` (your request ID), `lanes`, and `text`. Lane keys are `work` for Codex and `agy` for Antigravity. Retrying the same ID and brief dispatches only once.
+- **Read back:** `GET /api/coordinator/tasks/<taskId>`. The response includes each dispatched worker's status and report. This token is scoped to the coordinator's own assignments.
 
 ```sh
-# 先配置 .env 并在一个进程中运行 npm start。
-node --env-file-if-exists=.env examples/coordinator-bridge.mjs "看合成的手机端示例。只核对间距，不部署。"
+# Configure .env, then start the service in a separate terminal with npm start.
+node --env-file-if-exists=.env examples/coordinator-bridge.mjs "Check the sample mobile layout. Focus on spacing; leave deployment alone."
 ```
 
-主 Agent 可以记住 `taskId`，之后再轮询，或接收 [完成事件](notifications.md) 后读回来；主 Agent 看过回报后再明确告诉用户有没有完成和哪些点没验证。
+Save the `taskId` to check later, or use the [completion event](notifications.md) to know when to fetch the report.
 
-## 两层回报，别让人也读工单日志
+## One report for two readers
 
-给人看的第一段放结论、风险和需要决定的事。给下一位 Agent 的第二段放文件、验证和余项。成员用独立的 Markdown 标题 `## 交接详情` 分隔；简短回报只有第一段；解析器识别代码块外的标题。
+The visible update is for the person who asked. The folded handoff is for whoever continues. The stored message stays a single record.
 
 ```text
-小屏叠图的间距改好了，深浅主题都看过。桌面版没动。
+The mobile cards have room to breathe now. I checked both themes.
 
-## 交接详情
-- 变更只在叠图容器。
-- 用合成截图核对 390 像素宽的日夜主题。
-- 下一位可对照预览 #42，检查更窄的屏幕。
+## Handoff
+- Changed the card gap only.
+- Checked at 390 px using synthetic screenshots.
+- Desktop was left as is. See preview #42 before changing it.
 ```
 
-[切分实现](../src/terminal-report.mjs) 与 [命令行示例](../examples/split-report.mjs) 返回 `summary` 和 `handoff`；主 Agent 的回读接口也直接返回这两个字段。普通工作群接口兼容原文与切分位置。自己的客户端可以把 `summary` 当普通回报显示，把非空的 `handoff` 另放一条默认折叠的气泡。只有正文存一份，不需要复制消息或把两段分配成两个任务。
+The [parser](../src/terminal-report.mjs) accepts `## Handoff`, `## Handoff details`, and the Chinese handoff headings outside code fences. [Run the split example](../examples/split-report.mjs) to see the `summary` and `handoff` output. The coordinator endpoint returns both fields.

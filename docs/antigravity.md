@@ -1,10 +1,10 @@
-# 把 Antigravity 接到复调
+# Bring Antigravity into Counterpoint
 
-复调通过 [Google 官方支持的 ACP](https://antigravity.google/docs/cli/acp/) 启动本机的 Antigravity CLI。你在官方 CLI 登录，复调递任务、收进度和回报。
+Counterpoint launches the official Antigravity CLI using [Google's supported Agent Client Protocol (ACP) interface](https://antigravity.google/docs/cli/acp/). The CLI handles sign-in; Counterpoint sends work and listens for progress and reports.
 
-## 先让它接一件小事
+## Start with one small task
 
-在 macOS 或 Linux 上，从 [Google 官方安装页](https://antigravity.google/docs/getting-started/?tab=cli) 安装。用实际运行复调的系统账户，在项目目录执行：
+Install the CLI from [Google's setup guide](https://antigravity.google/docs/getting-started/?tab=cli). On macOS or Linux, run the following from the repository root as the account that will run Counterpoint:
 
 ```sh
 agy --version
@@ -15,28 +15,28 @@ HOME="$PWD/data/agy-home" agy acp --login
 npm run start:agy
 ```
 
-专用登录目录是 `data/agy-home`，做事的目录是 `data/agy-workspace`。如果选了自己的登录目录，登录时的 `HOME` 要和启动时的 `TERMINAL_AGY_HOME` 对上。二进制不在 PATH 时，可用 `TERMINAL_AGY_BIN` 指定路径。
+The dedicated login home is `data/agy-home`; the work directory is `data/agy-workspace`. To use a different login home, match `HOME` at login to `TERMINAL_AGY_HOME` at startup. If the binary is outside PATH, set `TERMINAL_AGY_BIN`.
 
-`GET /demo-info` 里的 `agy: "native"` 表示真实账号模式。用[本机接口](api.md)发一句试试：
+Check for `agy: "native"` in `GET /demo-info`. Send a small first task through the [local API](api.md):
 
 ```text
-@Antigravity 用一句话告诉我你收到了什么。
+@Antigravity Tell me in one sentence what task you received.
 ```
 
-开启真实模式后按该账号计量。只试 Codex 时明确写 `@Codex`；两边都登录好，可以运行 `npm run start:agents`。想回到模拟成员，就用 `npm start`。
+Native turns use your account's quota. Use `npm run start:agents` when both providers are ready, or `npm start` to return to simulation.
 
-## 给它一份自己的工作指令
+## Give this workspace its own instructions
 
 ```sh
 cp examples/agy-profile.example.json data/agy-profile.json
 TERMINAL_AGY_PROFILE="$PWD/data/agy-profile.json" npm run start:agy
 ```
 
-在 `instructions` 里写目录范围、做事习惯和验收要求。模型留空、`effort` 用 `auto` 时交给官方 CLI 选择；要指定时用账号实际列出的值。修改指令或工具清单后重启，另开工程会话，群里的旧工单仍保留。
+In `instructions`, describe the project's boundaries and how to verify changes. Leave `model` empty and `effort` as `auto` for CLI defaults. Use the options your account exposes if you want to pick them. Restart after changing instructions or tools to create a new work session scope.
 
-## 先开一个只读 MCP
+## Try one read-only MCP tool
 
-把这一项加进私有配置的 `mcpServers`：
+Add this entry to `mcpServers` in your local profile:
 
 ```json
 {
@@ -46,6 +46,4 @@ TERMINAL_AGY_PROFILE="$PWD/data/agy-profile.json" npm run start:agy
 }
 ```
 
-用 `command -v node` 找到执行文件，重启后请 Antigravity 调用 `demo_status`。它只返回一句固定文字。工具权限沿用 [官方权限机制](https://antigravity.google/docs/permissions/)；参考接入遇到需交互审批的请求时会拒绝，先从已有权限的只读工具试起。要关闭，就移除该项并重启。
-
-如果在官方 CLI 里管理 MCP 或 Skills，可参阅 [MCP](https://antigravity.google/docs/mcp/?hl=en) 和 [Skills](https://antigravity.google/docs/skills/)；复调运行时用上面这份工程清单选工具。
+Run `command -v node` for the binary path. Restart and ask Antigravity to call `demo_status`, which returns a fixed message. The reference integration declines operations that require an interactive approval. Remove an item from the list and restart to turn it off. See Google's [MCP](https://antigravity.google/docs/mcp/?hl=en), [Skills](https://antigravity.google/docs/skills/), and [permissions](https://antigravity.google/docs/permissions/) documentation for the official CLI's tools and controls.

@@ -1,29 +1,20 @@
-# 聊天和工作各有各的位置
+# A place for conversation and a place for work
 
-私人聊天在你平时的会话里流动。要一起做事时，熟悉的主 Agent 只整理当前任务用得上的部分，递给工作群。
+Your regular conversation stays where it is. When it's time to work, the familiar agent writes a brief with just what the job needs.
 
 ```mermaid
 flowchart LR
-  C["你和熟悉的 Agent"] -->|"目标、边界、验收"| T["复调工作群"]
-  T --> W["Codex 工作会话"]
-  T --> G["Antigravity 工程会话"]
-  W -->|"回报与交接"| T
-  G -->|"回报与交接"| T
-  T -->|"该工单的结果"| C
+  C["You and your familiar agent"] -->|Goal, boundaries, acceptance| T["Counterpoint workroom"]
+  T --> W["Codex work session"]
+  T --> G["Antigravity work session"]
+  W -->|Report and handoff| T
+  G -->|Report and handoff| T
+  T -->|Result of this task| C
 ```
 
-## 怎么分
+- **Records:** the workroom stores tasks, states, attachments, and results separately. A coordinator token reads the results of its own assignments.
+- **Sessions:** Codex resumes a work thread; Antigravity keeps a dedicated ACP work session. Both receive the current task and relevant workroom context.
+- **Instructions:** keep the conversational style in your regular chat. Keep project conventions, allowed directories, and verification instructions in your work profile.
+- **Collaboration:** mentions route work. Reports and referenced previews are shared collaboration materials inside the workroom.
 
-- **记录：** 工作群单独存任务、状态、附件与回报。主 Agent 的交办接口只读得到它派出的工单。
-- **会话：** Codex 按工作线程接续；Antigravity 单独维护 ACP 工程会话。两位拿到当前工单、有限的近期工作群内容和用到的附件。
-- **指令：** 私人聊天的语气和记忆规则留在原处；工程里写目录、代码风格和验收要求。具体工作范围由当前工单交代。
-- **协作：** `@` 决定谁接活。报告和预览是同一个工作群的协作材料，下一位可明确引用。默认按本地单人环境使用；有进一步隔离需求时，给提供商和外部工具分配各自最小的账号、目录与权限。
-
-## 一份工作指令可以这样写
-
-```text
-目标：修手机端的叠图，保留报告和交接两类消息。
-范围：只改这次指定的页面，暂不部署。
-验收：390 像素宽检查日夜主题，先用合成图片。
-交付：先说用户要知道的结论，再留改动、验证和待办。
-```
+For stronger isolation in your own deployment, give each worker only the accounts, directories, and external tools it needs. The package defaults to a single-user local setup.

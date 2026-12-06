@@ -1,44 +1,42 @@
-# 复调 · Counterpoint
+# Counterpoint
 
-> 各有声部，一起成事。
+> Different voices. One piece of work.
 
-「把这里松一点，底下那块先别动。」
+“Give these cards a little more breathing room. Leave the buttons below alone.”
 
-我会把这句话说给最熟悉的 Agent 听。它记得我在说哪一版，也知道我上次为什么说太挤。到了复调，它会把话交给做事的搭档：请 Codex 调整小屏边距，请 Antigravity 拿实际截图看一遍日夜两版。做完后，还是那个熟悉的 Agent 回来告诉我，哪里改好了、哪里还想听我的意见。
+I'd say that to the agent I already know. It remembers which version I mean and why the last one felt cramped. In Counterpoint, it can turn that request into a brief: ask Codex to adjust the spacing, then have Antigravity check actual screenshots in both themes. When they're done, my familiar agent comes back and tells me what changed and what still needs a decision.
 
-**我跟熟悉的 Agent 说话，它替我交办，再把结果用我听得懂的话带回来。** 这就是复调想做的事。
+**Talk to the agent you know. Let it hand off the work and bring the result back in your language.** That's the idea behind Counterpoint.
 
-[▶ 看一次交办怎么来回（互动演示）](https://elisekaiu.github.io/Counterpoint/demo/) · 打开就播，可以展开工作台或暂停慢慢看。
+[Watch an interactive handoff](https://elisekaiu.github.io/Counterpoint/demo/) · The hosted demo is in Chinese.
 
-![熟悉的搭档把一句话交给两位工作成员，再带着结果回来](docs/showcase/task-handoff.svg)
+![A familiar agent sends a brief to two workers and brings the result back](docs/showcase/task-handoff.svg)
 
-## 一件事怎么走完
+## How the work moves
 
-[看工作台怎么停下来再接着做](docs/features.md#让工作有停顿) · [看回报和交接怎么分开](docs/features.md#给人看的和给搭档看的)
+- **Hand it to the right people.** Your agent writes a short brief with the goal, boundaries, and a check for “done.” Each worker takes it into its own session and workspace.
+- **Review what actually rendered.** Attach reference images, PDFs, or DOCX files. Workers can return screenshots and short recordings, check their own work, or pass a preview to another worker for a second look.
+- **One result, two audiences.** The first part is a plain-language update. The second is a technical handoff with evidence and next steps, ready to display collapsed.
+- **Pause without starting over.** The workbench reports progress and supported tool activity. Park a task without losing its files or notes, pick up a different one, and resume the first later.
+- **Come back when it matters.** Connect quota readings to warn or hold new work. Send completed reports to your own notification relay.
 
-- **交给合适的人。** 主 Agent 把目标、边界和验收写成短工单。工作成员各有自己的会话、工程指令和工具，在同一个工作群接棒。
-- **用画面说话。** 可以附参考图、PDF 或 DOCX；做完把截图和短录屏交回来。成员可以先看实图自查，再请另一位对照原图复核。
-- **回报分两层。** 第一段给人看，几句话说清进度、结果和还待决定的事；第二段给下一位做事的人，留具体改动、证据与待办。平时可以把第二段折起来，想追细节再展开。
-- **工作中随时停一下。** 服务端会回传工具和终端进度。停下的工单保留草稿和附件；你可以另派新活，也可以让旧任务等位续做。
-- **回来时找得到。** 消息按时间分页，可以沿着历史滑找。额度快用完可以先留住待办，正式回报也能接到自己的通知服务。
+## Try it
 
-## 先跑一遍
-
-需要 Node.js 22.13+。在项目目录运行：
+With Node.js 22.13+ installed:
 
 ```sh
 npm run demo
 ```
 
-命令行会演示两位模拟成员交办、暂停、继续和汇报，全程使用合成任务。想接自己的客户端，用 `npm start` 打开[本机接口](docs/api.md)。
+Two simulated workers complete a handoff, pause, resume, and report in your terminal. To connect a client, run `npm start` and try the [local API](docs/api.md).
 
-## 接上自己的搭档
+## Bring your own agents
 
-- [主 Agent 怎么交办和收回报](docs/coordinator.md)：接微信运行时、另一位常用搭档，或者自己的脚本。
-- [Codex 登录](docs/codex.md) · [Antigravity 登录](docs/antigravity.md)：各用自己的官方 CLI，分别放工程指令。Antigravity 通过 [Google 官方支持的 ACP](https://antigravity.google/docs/cli/acp/) 接入。
-- [PDF／DOCX](docs/documents.md) · [截图、录屏和自查](docs/media.md)：按需安装解析依赖和渲染器。
-- [额度兜底](docs/setup.md) · [任务回报提醒](docs/notifications.md)：把你的额度读数和推送服务接到预留入口。
+- [Coordinator integration](docs/coordinator.md): connect a familiar chat runtime or script to dispatch and read back its jobs.
+- [Codex](docs/codex.md) and [Antigravity](docs/antigravity.md): sign in with each official CLI in a dedicated workspace. Antigravity uses [Google's supported ACP interface](https://antigravity.google/docs/cli/acp/).
+- [Documents](docs/documents.md) and [screenshots and recordings](docs/media.md): install the add-ons you want to use.
+- [Setup and quota controls](docs/setup.md) · [Report notifications](docs/notifications.md) · [FAQ](docs/faq.md) · [Source map](docs/source.md)
 
-更多细节放在[常见问题](docs/faq.md)：VPS 怎么跑、想换 Claude Code 怎么接、如何接自己的 PWA。要核对实现，可以从[代码地图](docs/source.md)开始。
+Photo-stack interaction inspired by [TheSAAADSalmon's chat-photo-stack](https://github.com/TheSAAADSalmon/chat-photo-stack).
 
-照片叠卡交互参考 [TheSAAADSalmon 的 chat-photo-stack](https://github.com/TheSAAADSalmon/chat-photo-stack)。谢谢这个轻巧又漂亮的点子。
+[中文主分支](https://github.com/Elisekaiu/Counterpoint/tree/main)

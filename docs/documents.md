@@ -1,22 +1,11 @@
-# 把一份文档交给搭档
+# Attach a document to a task
 
-如果任务和一份 PDF 或 Word 文档有关，直接把那份文档附在工作群的消息上就好。复调会就地读取有限的正文。重新派工时，可以带上那次任务需要的附件。
+Attach a PDF or DOCX when the task needs it. The service keeps the original and extracts the part relevant to the current work request.
 
-## 需要准备什么
+- **PDF with text:** extract text from the first 64 pages, up to 24,000 characters.
+- **Scanned PDF:** render up to the first four pages as bounded JPEG previews. Use an image-capable worker, or run OCR first if you need searchable text.
+- **DOCX:** extract the main document's text, paragraphs, and line breaks.
 
-使用本仓库的 Docker 镜像时，镜像内需要 Python 3 和 Poppler。直接在主机运行的话，请确认这些工具在运行复调的账户的 `PATH` 里：
+On Debian or Ubuntu, install `python3 poppler-utils`. On macOS, use `brew install python poppler`. The Docker server image includes both dependencies.
 
-| 系统 | 安装示例 |
-| --- | --- |
-| Debian / Ubuntu | `sudo apt-get install python3 poppler-utils` |
-| macOS（Homebrew） | `brew install python poppler` |
-
-可用 `python3 --version`、`pdftotext -v`、`pdftoppm -v` 核对。当前的本地提取器面向 Linux / macOS；Windows 建议用 WSL 或 Docker。缺少这些程序不会影响纯文本附件，例如 TXT、Markdown、CSV、JSON、LOG。
-
-## 可以读到哪些内容
-
-- **有文字层的 PDF：** 提取前 64 页中的文字，再保留最多 24,000 个字符作为本地摘录。编排复杂的 PDF 里，列、表格、上下标可能不能按原样排列；对照排版还是要看原件。
-- **没有文字层的 PDF：** 最多把开头 4 页转成有尺寸和体积限制的 JPEG。接收成员需要支持图像输入。需要可搜索文字的扫描件可先在自己的环境跑 OCR。
-- **DOCX：** 仅读 Word 的正文 XML，保留段落、简单换行和制表。不会执行宏，也不获取外部关系链接。图表、批注、页眉页脚、嵌入文件与精确版式不在这个摘录里。旧版 `.doc` 和有密码的文件不受支持。
-
-每份文档上限 8 MiB。解析还有并发、时间、子进程资源和输出体积限制；超出范围的文件可以拆小重试。摘录与预览只是方便成员马上开始，原件仍作为群内附件存储。只有你启用真实成员并派给它这条任务时，系统才会把与任务有关的摘录或预览带到该成员的上下文，实际读取权限仍由你的部署和账号决定。
+The implementation is in [local-document-decoder.mjs](../src/local-document-decoder.mjs); [its tests](../test/local-documents.test.mjs) generate fixtures and exercise real parsing. Send a document as `{name, data}` in the request's `documents` array, with base64-encoded file bytes.

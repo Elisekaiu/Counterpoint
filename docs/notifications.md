@@ -1,23 +1,14 @@
-# 接到自己的任务提醒
+# Get a report notification
 
-Codex 或 Antigravity 交回正式报告后，复调会把一条完成事件交给你指定的本机接收器。
-
-## 配置接收器
+After Codex or Antigravity commits a final report, Counterpoint can send a completion event to a local listener:
 
 ```dotenv
 FUDIAO_REPORT_WEBHOOK_URL=http://127.0.0.1:8789/fudiao-reports
 FUDIAO_REPORT_WEBHOOK_TOKEN=
 ```
 
-地址填 `127.0.0.1` 或 `[::1]` 的 HTTP 端口和路径。接收器和复调在同一个网络空间；放进 Docker 时，安排接收器从容器内的回环地址可达。令牌可选；设置后，接收器校验相同的 Bearer 值。
+Use a literal loopback address (`127.0.0.1` or `[::1]`) in the service's network namespace. If you set a token, check the corresponding Bearer value in your listener.
 
-收到的是：
+The event contains `type: fudiao.report.completed`, a stable `eventId`, `agent`, `reportId`, and short `title` and `body` strings suitable for a lock screen. Counterpoint attempts one POST with a 2.5-second deadline. A failed notification doesn't change the report. Your listener can enqueue it and use `eventId` to deduplicate device delivery.
 
-- `type`：`fudiao.report.completed`
-- `eventId`：稳定的事件编号，可用来去重
-- `agent` 和 `reportId`：成员名称和报告编号
-- `title` 与 `body`：简短的完成提醒
-
-事件只在正式回报保存后发送，内容适合做锁屏提醒。接收器可先用 HTTP 2xx 收下事件，再异步发通知；复调给本机投递一次、最多等 2.5 秒。报告本身照常保存，按设备补发由接收器负责。
-
-要在手机 PWA 收到提醒，让接收器把事件交给自己的 Web Push 服务，再配置浏览器订阅、Service Worker 和点击后的跳转。
+For phone notifications, connect the listener to your Web Push sender and set up subscriptions, the service worker, and the click route in your PWA.

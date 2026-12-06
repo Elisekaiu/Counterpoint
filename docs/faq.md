@@ -1,29 +1,27 @@
-# 常见问题
+# FAQ
 
-### 我平时在别的地方和 Agent 聊，可以接吗？
+### Can my usual chat agent be the coordinator?
 
-可以。同机的聊天运行时或脚本用[主 Agent 接口](coordinator.md)递一份简报，再拿回这份工单的结果。微信是其中一种入口。
+Yes. Any trusted same-host chat runtime or script can [send a brief and read back results](coordinator.md). WeChat is one possible entry point.
 
-### 想换成 Claude Code 怎么办？
+### Can I use Claude Code instead?
 
-建议参考：[-P pipeline · 从零搭一条聊天管线](https://saekisui.github.io/claude-p-pipeline/?v)。
-
-命令参数可以对照 [Claude Code 官方说明](https://code.claude.com/docs/en/headless)。在自己的工作目录里，可以先试：
+Suggested reading: [-P pipeline · 从零搭一条聊天管线](https://saekisui.github.io/claude-p-pipeline/?v). See [Claude Code's official guide](https://code.claude.com/docs/en/headless) for flags.
 
 ```sh
-claude -p '检查合成样例，只回报结果。' --output-format json
+claude -p 'Review the synthetic sample and report back.' --output-format json
 ```
 
-再通过 `src/server.mjs` 的 `startDemo({run})` 写一个适配器：交指令、接结果，按需要接 `stream-json` 进度、取消和会话标记。
+You can write an adapter around that CLI using `startDemo({run})` in `src/server.mjs`. Hand it the brief, return its result, and wire up streaming, cancellation, and session persistence as needed for the chosen client.
 
-### VPS 怎么配？
+### What do I need on a VPS?
 
-参考环境用 Linux x86-64、Node.js 22 和 Docker Compose，约 8 GB RAM。本机演示用 Node.js 就能跑；接文档装 Python 3 和 Poppler，截图和录屏按[媒体手册](media.md)另启动渲染器。真实成员按各家说明在单独目录里登录。
+A reference setup uses Linux x86-64, Node.js 22, Docker Compose, and about 8 GB RAM. The command-line demo just needs Node.js. Native modes use the providers' official CLIs. Document extraction uses Python 3 and Poppler; the [optional renderer](media.md) handles screenshots and recordings.
 
-### PDF 和 Word 能读到什么？
+### What can the workers read?
 
-文字 PDF 和 DOCX 会提取正文；扫描 PDF 取开头最多四页，作为图片交给支持图片输入的成员。依赖和具体限制见[附件手册](documents.md)。
+Counterpoint can extract text from PDFs and DOCX files, or render up to four pages of an image-only PDF for workers that support images. [See the document notes](documents.md).
 
-### 额度和提醒怎么接？
+### How do I connect quota readings and notifications?
 
-用量读取器把最新的剩余百分比写到本机文件，复调按[阈值设置](setup.md)提醒或暂缓新任务。正式回报入库后，[完成事件](notifications.md)可以交给自己的 Web Push 服务。手机端的 PWA 订阅和跳转由你自己的客户端配置。
+Your usage collector writes the local [quota reading format](../examples/quota.example.json). See [quota setup](setup.md) for warn/hold behavior. A committed report can trigger a local [completion webhook](notifications.md); connect that to your own Web Push sender and PWA subscription flow.

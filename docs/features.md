@@ -1,27 +1,27 @@
-# 搭档怎么接棒
+# How the work comes back
 
-比如要修手机上的图片叠卡：先让 Codex 实现，再请 Antigravity 拿截图看看日夜两版。主 Agent 可以把「底下的视频和报告保持原样」也一并写进工单。
+Imagine asking for more room around the mobile photo cards, while keeping the video and buttons where they are. The coordinator gives that brief to Codex, then asks Antigravity to look at the actual light and dark previews.
 
-## 从工作台看到回报
+## See the work in progress
 
-成员在做事时，服务端会回传工具状态、可显示的终端命令和当前阶段。遇到想核对的页面，可以请求独立渲染器拍张图或录一段操作；交付时图片和短录屏随回报入库。想请另一位看看，就点名引用原图，例如「@Antigravity 复核预览 #42，重点看小屏边距」。视频适合回放过程；要核对某一帧，可以再附一张静态图。
+The workbench exposes tool activity, supported command output, and the current stage. The renderer can attach screenshots and a short interaction recording. The next worker can inspect the referenced image rather than relying on “looks fine here.”
 
-渲染器一次处理一单。结束、超时或取消时会收掉浏览器和编码任务、清临时文件，正式交付存到磁盘。
+The renderer handles one job at a time, closes its browser and encoder at the end, and cleans up temporary files. The finished report stays in the room.
 
-## 给人看的和给搭档看的
+## Two layers of reporting
 
-![人看的回报与默认折叠的交接，附日夜截图和短录屏](showcase/report-and-handoff.svg)
+![A short update for you and a separate technical handoff](showcase/report-and-handoff.svg)
 
-「小屏间距修好了，深浅两版都看过。桌面版你想一起调吗？」这一段留在外面。改了哪些文件、怎样验证、还有哪张图没检查，放进单独的交接段。接手的人随时能打开，你只看第一段也够。服务端给出两段的切分数据，见[格式和代码](coordinator.md)。
+“I fixed the mobile spacing and checked both themes. Should the desktop version change too?” is enough for the reader. The locations, checks, and loose ends can live in a separate handoff and stay folded until someone needs them.
 
-## 让工作有停顿
+## Put a task down and pick it up
 
-![可折叠工作台与原工单的暂停、另开新任务、继续](showcase/pause-and-resume.svg)
+![A workbench and the original task's stop and resume timeline](showcase/pause-and-resume.svg)
 
-暂停后保留工单、原附件、工具轨迹和已落地的文件。可以先派新任务；如果同一个成员还忙，旧任务点继续后就等位。接着做时，先验一眼中断前留下的差异，再补剩下的。
+Stopping requests cancellation for one worker's current turn. Its draft, inputs, and on-disk changes are preserved, and other assignments can proceed. Resume restores the original task and lets the worker inspect existing changes before finishing.
 
-开启[额度兜底](setup.md)后，可以选择只提醒，或者把还没开始的任务留在队列里，等读数恢复再开。完成事件也可以[接到你自己的通知服务](notifications.md)。
+The [quota guard](setup.md) can warn or hold new work. Use [report notifications](notifications.md) when you want to know about a finished delivery.
 
-## 顺着时间翻一翻
+## Find one old message
 
-记录按消息编号分页。适合做一条可以滑动的索引：先预览一句，再跳回那条交接、那张图或某次回报。[接口说明](api.md)里有翻页参数。
+Messages are paged by ID, so clients can build a draggable history preview, search their loaded records, and jump back to a particular handoff. See the [local API](api.md).
