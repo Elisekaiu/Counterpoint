@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="一段可互动的复调演示：熟悉的 Agent 帮你交办，工作成员实现与复核，再把结果带回来。">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>一次交办的来回 · 复调</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="demo.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="https://github.com/Elisekaiu/Counterpoint" aria-label="复调的 GitHub 仓库"><span aria-hidden="true">✳</span> 复调 <small>COUNTERPOINT</small></a>
+    <a class="repository" href="https://github.com/Elisekaiu/Counterpoint">回到仓库 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="layout">
+    <aside class="intro">
+      <div class="series">协作小剧场 <span></span> 01</div>
+      <h1>一次交办的<br>来回<span>。</span></h1>
+      <p>你只要跟熟悉的搭档说。它把话交给做事的人，再把结果用你听得懂的话带回来。</p>
+      <nav id="chapters" class="chapters" aria-label="演示章节">
+        <button type="button" data-jump="0"><i>01</i> 说给熟悉的人</button>
+        <button type="button" data-jump="1"><i>02</i> 把话交给搭档</button>
+        <button type="button" data-jump="2"><i>03</i> 看它们干活</button>
+        <button type="button" data-jump="4"><i>04</i> 把结果带回来</button>
+      </nav>
+    </aside>
+    <section class="player" aria-label="复调动态演示">
+      <header class="player-head">
+        <div class="player-title"><span class="status-light" aria-hidden="true"></span><div><strong id="room">你与熟悉的搭档</strong><small id="room-note">一段给熟悉搭档的消息</small></div></div>
+        <span class="chip">模拟演示</span>
+      </header>
+      <div class="scroller" id="scroller" tabindex="0" aria-label="当前场景的聊天记录"><div id="scene" class="scene"></div></div>
+      <footer class="player-foot">
+        <div class="track" id="track" aria-hidden="true"></div>
+        <div class="actions">
+          <button type="button" class="primary" id="play">暂停演示</button>
+          <button type="button" id="restart">重播</button>
+          <button type="button" id="next">下一幕</button>
+          <span id="count" class="count" aria-live="polite"></span>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <footer class="site-foot">所有消息、图像和录屏均为模拟素材 <span>·</span> 可暂停后慢慢翻看</footer>
+  <dialog id="media" aria-labelledby="media-title">
+    <div class="media-top"><strong id="media-title"></strong><button type="button" id="close-media">关闭</button></div>
+    <div id="media-body"></div>
+  </dialog>
+  <noscript>开启 JavaScript 后，即可播放这段交互演示。</noscript>
+</body>
+</html>

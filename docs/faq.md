@@ -6,7 +6,9 @@
 
 ### 想换成 Claude Code 怎么办？
 
-从 Anthropic 的 [Claude Code 命令行调用](https://code.claude.com/docs/en/headless)开始。在自己的工作目录里，可以先试：
+建议参考：[-P pipeline · 从零搭一条聊天管线](https://saekisui.github.io/claude-p-pipeline/?v)。
+
+命令参数可以对照 [Claude Code 官方说明](https://code.claude.com/docs/en/headless)。在自己的工作目录里，可以先试：
 
 ```sh
 claude -p '检查合成样例，只回报结果。' --output-format json
