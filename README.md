@@ -1,7 +1,5 @@
 # 复调 · Counterpoint
 
-![复调：各有声部，一起成事](docs/showcase/counterpoint-cover.svg)
-
 > 各有声部，一起成事。
 
 「把这里松一点，底下那块先别动。」
@@ -12,11 +10,11 @@
 
 [▶ 看一次交办怎么来回（互动演示）](https://elisekaiu.github.io/Counterpoint/demo/) · 打开就播，可以展开工作台或暂停慢慢看。
 
-![日间三幕：交办、可折叠工作台、两段式回报](docs/showcase/counterpoint-day.svg)
-
-![夜间三幕：交办、可折叠工作台、两段式回报](docs/showcase/counterpoint-night.svg)
+![熟悉的搭档把一句话交给两位工作成员，再带着结果回来](docs/showcase/task-handoff.svg)
 
 ## 一件事怎么走完
+
+[看工作台怎么停下来再接着做](docs/features.md#让工作有停顿) · [看回报和交接怎么分开](docs/features.md#给人看的和给搭档看的)
 
 - **交给合适的人。** 主 Agent 把目标、边界和验收写成短工单。工作成员各有自己的会话、工程指令和工具，在同一个工作群接棒。
 - **用画面说话。** 可以附参考图、PDF 或 DOCX；做完把截图和短录屏交回来。成员可以先看实图自查，再请另一位对照原图复核。
