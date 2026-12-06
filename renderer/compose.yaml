@@ -1,0 +1,28 @@
+services:
+  renderer:
+    build: .
+    user: "${FUDIAO_RENDER_UID:?Please provide your UID}:${FUDIAO_RENDER_GID:?Please provide your GID}"
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    volumes:
+      - type: bind
+        source: "${FUDIAO_RENDER_SOCKET_DIR:?Please set an absolute socket directory}"
+        target: /run/fudiao-render
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:size=144m,mode=1777
+    mem_limit: 640m
+    cpus: 0.8
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get({socketPath:'/run/fudiao-render/render.sock',path:'/health'},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: "1m", max-file: "2"}

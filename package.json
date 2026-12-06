@@ -1,0 +1,17 @@
+{
+  "name": "fudiao",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "start:agy": "node --env-file-if-exists=.env src/server.mjs --agy",
+    "test": "node --test test/*.test.mjs",
+    "start:codex": "node --env-file-if-exists=.env src/server.mjs --codex",
+    "start:agents": "node --env-file-if-exists=.env src/server.mjs --codex --agy",
+    "demo": "node src/demo-cli.mjs"
+  }
+}
