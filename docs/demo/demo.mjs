@@ -50,7 +50,8 @@ function schedule(){
 }
 function labels(){
   q('play').textContent=index===stages.length-1?'再播一次':playing?'暂停演示':'继续播放';
-  q('next').disabled=index===stages.length-1;
+  q('next').hidden=index===stages.length-1;
+  q('restart').hidden=index===stages.length-1;
   q('count').textContent=String(index+1).padStart(2,'0')+' / '+String(stages.length).padStart(2,'0');
   [...track.children].forEach((node,n)=>node.classList.toggle('on',n<=index));
   chapterButtons.forEach(btn=>{if(Number(btn.dataset.jump)===stages[index].chapter)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');});

@@ -1,5 +1,7 @@
 # 复调 · Counterpoint
 
+![复调：各有声部，一起成事](docs/showcase/counterpoint-cover.svg)
+
 > 各有声部，一起成事。
 
 「把这里松一点，底下那块先别动。」
@@ -9,6 +11,10 @@
 **我跟熟悉的 Agent 说话，它替我交办，再把结果用我听得懂的话带回来。** 这就是复调想做的事。
 
 [▶ 看一次交办怎么来回（互动演示）](https://elisekaiu.github.io/Counterpoint/demo/) · 打开就播，可以展开工作台或暂停慢慢看。
+
+![日间三幕：交办、可折叠工作台、两段式回报](docs/showcase/counterpoint-day.svg)
+
+![夜间三幕：交办、可折叠工作台、两段式回报](docs/showcase/counterpoint-night.svg)
 
 ## 一件事怎么走完
 
